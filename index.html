@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ROBO TEKKEN: Meme Overdrive</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- CHARACTER SELECT SCREEN -->
+  <div id="select-screen" class="screen active">
+    <h1 class="game-title">ROBO TEKKEN <span>MEME OVERDRIVE</span></h1>
+
+    <div class="mode-toggle">
+      <button id="btn-mode-2p" class="mode-btn active">2P LOCAL</button>
+      <button id="btn-mode-cpu" class="mode-btn">1P VS CPU</button>
+    </div>
+
+    <div class="select-grid">
+      <!-- P1 Panel -->
+      <div class="player-select-box p1-box">
+        <h2>PLAYER 1</h2>
+        <div id="p1-cards" class="roster-list"></div>
+        <div class="controls-pill">
+          <strong>Move:</strong> A / D &nbsp;|&nbsp;
+          <strong>Block:</strong> Hold Back<br />
+          <strong>Light:</strong> W &nbsp;|&nbsp;
+          <strong>Heavy:</strong> S &nbsp;|&nbsp;
+          <strong>Meme Special:</strong> E
+        </div>
+      </div>
+
+      <div class="vs-badge">VS</div>
+
+      <!-- P2 Panel -->
+      <div class="player-select-box p2-box">
+        <h2 id="p2-header">PLAYER 2</h2>
+        <div id="p2-cards" class="roster-list"></div>
+        <div class="controls-pill" id="p2-controls-hint">
+          <strong>Move:</strong> ← / → &nbsp;|&nbsp;
+          <strong>Block:</strong> Hold Back<br />
+          <strong>Light:</strong> ↑ &nbsp;|&nbsp;
+          <strong>Heavy:</strong> ↓ &nbsp;|&nbsp;
+          <strong>Meme Special:</strong> Enter / R-Shift
+        </div>
+      </div>
+    </div>
+
+    <button id="btn-start-fight" class="fight-btn">FIGHT!</button>
+  </div>
+
+  <!-- ARENA / FIGHT SCREEN -->
+  <div id="fight-screen" class="screen">
+    <!-- Tekken-Style Top HUD -->
+    <div class="hud-top">
+      <div class="hud-side p1-hud">
+        <div class="hud-name-row">
+          <span id="p1-name" class="fighter-name">CHITTI 2.0</span>
+          <div id="p1-rounds" class="round-orbs">
+            <span class="orb"></span><span class="orb"></span>
+          </div>
+        </div>
+        <div class="hp-bar-outer skew-left">
+          <div id="p1-hp-trail" class="hp-trail"></div>
+          <div id="p1-hp-fill" class="hp-fill p1-fill"></div>
+        </div>
+      </div>
+
+      <div class="timer-box">
+        <div id="round-label">ROUND 1</div>
+        <div id="timer-display">99</div>
+      </div>
+
+      <div class="hud-side p2-hud">
+        <div class="hud-name-row reverse">
+          <span id="p2-name" class="fighter-name">OPTIMUS PRIME</span>
+          <div id="p2-rounds" class="round-orbs">
+            <span class="orb"></span><span class="orb"></span>
+          </div>
+        </div>
+        <div class="hp-bar-outer skew-right">
+          <div id="p2-hp-trail" class="hp-trail"></div>
+          <div id="p2-hp-fill" class="hp-fill p2-fill"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Main Game Stage -->
+    <div class="stage-wrapper">
+      <canvas id="game-canvas" width="960" height="480"></canvas>
+
+      <!-- Round / KO Center Announcement -->
+      <div id="round-banner" class="overlay-banner hidden">ROUND 1</div>
+
+      <!-- Full-Screen Meme Special Cut-In -->
+      <div id="meme-overlay" class="meme-overlay hidden">
+        <div class="meme-card">
+          <div id="meme-top-text" class="meme-impact top">RED CHIP ACTIVATED</div>
+          <img id="meme-gif" class="meme-gif hidden" alt="Meme Special" />
+          <div id="meme-fallback-art" class="meme-fallback-art">
+            <div id="meme-emoji" class="meme-emoji">🤖⚡</div>
+            <div id="meme-sub-tag" class="meme-sub-tag">RAGE ART</div>
+          </div>
+          <div id="meme-bottom-text" class="meme-impact bottom">HAPPY DIWALI FOLKS!</div>
+        </div>
+      </div>
+
+      <!-- Match Victory Overlay -->
+      <div id="victory-overlay" class="victory-overlay hidden">
+        <h2 id="victory-title">CHITTI 2.0 WINS!</h2>
+        <p id="victory-quote">"Speed 1 Terahertz, Memory 1 Zettabyte."</p>
+        <div class="victory-actions">
+          <button id="btn-rematch" class="fight-btn small">REMATCH</button>
+          <button id="btn-roster" class="mode-btn">CHARACTER SELECT</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Bottom Meme Rage Meters -->
+    <div class="hud-bottom">
+      <div class="meter-side">
+        <div class="meter-label">
+          <span>MEME METER</span>
+          <span id="p1-ready-badge" class="ready-badge hidden">PRESS E!</span>
+        </div>
+        <div class="meter-outer">
+          <div id="p1-meter-fill" class="meter-fill"></div>
+        </div>
+      </div>
+
+      <div class="mini-controls">
+        P1: <b>A/D</b> Move · <b>W/S</b> Hit · <b>E</b> Special &nbsp;&nbsp;|&nbsp;&nbsp;
+        P2: <b>←/→</b> Move · <b>↑/↓</b> Hit · <b>Enter/Shift</b> Special
+      </div>
+
+      <div class="meter-side">
+        <div class="meter-label">
+          <span id="p2-ready-badge" class="ready-badge hidden">PRESS ENTER!</span>
+          <span>MEME METER</span>
+        </div>
+        <div class="meter-outer">
+          <div id="p2-meter-fill" class="meter-fill p2-meter"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="game.js"></script>
+</body>
+</html>
